@@ -15,6 +15,7 @@ accent_lightness = 0.75
 rotation_factor = 0.5
 
 colour_count = 5
+nudge_size = 0.03
 
 def analogous():
     """
@@ -56,7 +57,7 @@ def analogous():
 
 def spread_values():
     """
-    Generate hues spread evenly round the colour wheel.
+    Generate hues round the colour wheel.
 
     A random base hue is picked, then colour_count hues are placed at equal spacing around
     the colour wheel.
@@ -68,7 +69,8 @@ def spread_values():
     base_hue = rnd.uniform(base_hue_bottom, base_hue_top)
 
     for i in range(colour_count):
-        positions.append((i/colour_count + base_hue) % rotation_range)
+        nudge = rnd.uniform(-nudge_size,nudge_size)
+        positions.append((i/colour_count + (base_hue + nudge)) % rotation_range)
 
     return positions
 
