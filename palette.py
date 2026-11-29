@@ -21,6 +21,7 @@ spread_lightness_high = 0.65
 spread_saturation_low = 0.30
 spread_saturation_high = 0.75
 
+
 def ramp_with_accent():
     """
     Generate a five colour palette: a dark to light ramp plus accent.
@@ -85,6 +86,17 @@ def spread_colours():
 
     return results
 
-if __name__ == "__main__":
-    print(ramp_with_accent())
-    print(spread_colours())
+def generate_palette():
+    """
+    Generate a five colour palette in a randomly chosen style.
+
+    Picks one of the available palette styles at random (a dark to light
+    ramp with an accent, or colours spread round the colour wheel) and
+    returns the palette it generates.
+
+    :return: A list of five "#RRGGBB" strings.
+    """
+    styles = [ramp_with_accent, spread_colours]
+    chosen = rnd.choice(styles)
+
+    return chosen()
