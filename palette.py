@@ -16,8 +16,12 @@ rotation_factor = 0.5
 
 colour_count = 5
 nudge_size = 0.03
+spread_lightness_low = 0.45
+spread_lightness_high = 0.65
+spread_saturation_low = 0.30
+spread_saturation_high = 0.75
 
-def analogous():
+def ramp_with_accent():
     """
     Generate a five colour palette: a dark to light ramp plus accent.
 
@@ -55,25 +59,32 @@ def analogous():
 
     return results
 
-def spread_values():
+def spread_colours():
     """
-    Generate hues round the colour wheel.
+    Generate a palette of colours spread round the colour wheel.
 
-    A random base hue is picked, then colour_count hues are placed at equal spacing around
-    the colour wheel.
+    A random base hue is picked, then colour_count hues are placed at equal
+    spacing around the wheel from it. Each hue gets a small random nudge so
+    the spacing isn't perfectly even, and is wrapped back into 0 to 1. Each
+    colour also gets its own random lightness and saturation, drawn from the
+    ranges set by the spread_ constants at the top of the file.
 
-    :return: A list of colour_count hues from 0 to 1.
+    :return: A list of colour_count "#RRGGBB" strings.
     """
-    positions = []
 
     base_hue = rnd.uniform(base_hue_bottom, base_hue_top)
 
+    results = []
+
     for i in range(colour_count):
         nudge = rnd.uniform(-nudge_size,nudge_size)
-        positions.append((i/colour_count + (base_hue + nudge)) % rotation_range)
+        hue = ((i/colour_count + (base_hue + nudge)) % rotation_range)
+        lightness = rnd.uniform(spread_lightness_low, spread_lightness_high)
+        saturation = rnd.uniform(spread_saturation_low, spread_saturation_high)
+        results.append(hls_to_hex(hue, lightness, saturation))
 
-    return positions
+    return results
 
 if __name__ == "__main__":
-    print(analogous())
-    print(spread_values())
+    print(ramp_with_accent())
+    print(spread_colours())
