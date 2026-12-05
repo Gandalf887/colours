@@ -1,23 +1,7 @@
 from palette import generate_palette
 import tkinter as tk
 
-# def click():
-#     label.config(text = "Click detected")
-#
-# root = tk.Tk()
-# root.title("Test")
-#
-# label = tk.Label(root, text="Test", font=("Arial", 20))
-# label.pack()
-#
-# button = tk.Button(root, text="Click here", command=click)
-# button.pack()
-# root.mainloop()
-
 root = tk.Tk()
-
-# def on_click():
-#     label.config(text="Clicked")
 
 root.title("Demo")
 root.geometry("800x400")
@@ -39,18 +23,3 @@ for i in range(5):
     columns.append(col_frame)
 
 root.mainloop()
-
-# label = tk.Label(root, text="Clicked")
-# label.pack()
-#
-# button = tk.Button(root, text="Click me", command=on_click)
-# button.pack()
-#
-# #
-# # a = container.columnconfigure(0, 2)
-# # a.pack()
-# #
-# # b = container.rowconfigure(1, 2)
-# # b.pack()
-#
-# root.mainloop()
